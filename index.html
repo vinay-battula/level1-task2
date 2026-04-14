@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 - JavaScript</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+        padding: 40px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .section {
+        margin-bottom: 35px;
+      }
+
+      .section-title {
+        color: #667eea;
+        font-size: 18px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 8px;
+      }
+
+      #colorButton {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        background-color: #4caf50;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      #colorButton:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+      }
+
+      #colorButton:active {
+        transform: translateY(0);
+      }
+
+      .greeting-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        background-color: #2196f3;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .greeting-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+      }
+
+      .greeting-btn:active {
+        transform: translateY(0);
+      }
+
+      .calculator-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+      }
+
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+      }
+
+      .add-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        background-color: #ff9800;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .add-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+      }
+
+      .add-btn:active {
+        transform: translateY(0);
+      }
+
+      #result {
+        background-color: #f0f0f0;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+        min-height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>JavaScript Tasks</h1>
+      <p class="subtitle">Cognifyz Level 2</p>
+
+      <div class="section">
+        <div class="section-title">1. Color Changing Button</div>
+        <button id="colorButton">Click Me to Change Color!</button>
+      </div>
+
+      <div class="section">
+        <div class="section-title">2. Time-Based Greeting</div>
+        <button class="greeting-btn" onclick="showGreeting()">
+          Show Greeting
+        </button>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3. Basic Calculator</div>
+        <div class="calculator-group">
+          <input type="number" id="num1" placeholder="Enter first number" />
+          <input type="number" id="num2" placeholder="Enter second number" />
+          <button class="add-btn" onclick="addNumbers()">Add Numbers</button>
+        </div>
+        <div id="result"></div>
+      </div>
+    </div>
+
+    <script>
+      const colorButton = document.getElementById("colorButton");
+      let isGreen = true;
+
+      colorButton.addEventListener("click", function () {
+        if (isGreen) {
+          colorButton.style.backgroundColor = "#E91E63";
+          colorButton.textContent = "Clicked! (Pink)";
+          isGreen = false;
+        } else {
+          colorButton.style.backgroundColor = "#4CAF50";
+          colorButton.textContent = "Click Me to Change Color!";
+          isGreen = true;
+        }
+      });
+
+      function showGreeting() {
+        const hour = new Date().getHours();
+        let greeting;
+
+        if (hour < 12) {
+          greeting = "🌅 Good Morning!";
+        } else if (hour < 18) {
+          greeting = "☀️ Good Afternoon!";
+        } else {
+          greeting = "🌙 Good Evening!";
+        }
+
+        alert(greeting);
+      }
+
+      function addNumbers() {
+        const num1 = parseFloat(document.getElementById("num1").value);
+        const num2 = parseFloat(document.getElementById("num2").value);
+
+        if (isNaN(num1) || isNaN(num2)) {
+          document.getElementById("result").textContent =
+            "Please enter valid numbers";
+          document.getElementById("result").style.color = "#d32f2f";
+          return;
+        }
+
+        const sum = num1 + num2;
+        document.getElementById("result").textContent =
+          `${num1} + ${num2} = ${sum}`;
+        document.getElementById("result").style.color = "#4CAF50";
+      }
+    </script>
+  </body>
+</html>
